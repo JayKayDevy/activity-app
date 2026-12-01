@@ -438,23 +438,6 @@ io.on("connection", (socket) => {
     broadcastState(room);
   });
 
-  socket.on("board:restart", ({ code }) => {
-    const room = rooms[code];
-    if (!room) return;
-    room.teams.forEach((t) => (t.score = 0));
-    room.decks = makeDecks();
-    room.currentTeamIndex = -1;
-    room.categoryIndex = -1;
-    room.currentTeamId = null;
-    room.currentPlayerId = null;
-    room.currentCategory = null;
-    room.currentWord = null;
-    room.lastSummary = null;
-    room.teamTurnPointer = {};
-    room.phase = "lobby";
-    broadcastState(room);
-  });
-
   socket.on("disconnect", () => {
     const code = socket.data.roomCode;
     const room = code && rooms[code];

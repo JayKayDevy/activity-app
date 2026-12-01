@@ -267,7 +267,8 @@
       }
 
       function restart() {
-        socket.emit("board:restart", { code: roomCode });
+        localStorage.removeItem("activityBoardCode");
+        location.reload();
       }
 
       let drawCtx = null;
