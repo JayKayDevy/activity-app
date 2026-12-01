@@ -120,6 +120,7 @@ function newRoom(code) {
     secondsLeft: 0,
     currentTeamIndex: -1,
     categoryIndex: -1,
+    turnsInCategory: 0,
     currentTeamId: null,
     currentPlayerId: null,
     currentCategory: null,
@@ -203,7 +204,11 @@ function nextTurn(room) {
   const playerId = nextTeam.playerIds[pointer % nextTeam.playerIds.length];
   room.teamTurnPointer[nextTeam.id] = (pointer + 1) % nextTeam.playerIds.length;
 
-  room.categoryIndex = (room.categoryIndex + 1) % CATEGORY_ORDER.length;
+  room.turnsInCategory += 1;
+  if (room.categoryIndex === -1 || room.turnsInCategory > eligible.length) {
+    room.categoryIndex = (room.categoryIndex + 1) % CATEGORY_ORDER.length;
+    room.turnsInCategory = 1;
+  }
 
   room.currentTeamId = nextTeam.id;
   room.currentPlayerId = playerId;
@@ -338,6 +343,7 @@ io.on("connection", (socket) => {
     room.decks = makeDecks();
     room.currentTeamIndex = -1;
     room.categoryIndex = -1;
+    room.turnsInCategory = 0;
     nextTurn(room);
     broadcastState(room);
   });
