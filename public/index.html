@@ -43,12 +43,36 @@
       }
       .btn-board { background: var(--coral); color: var(--white); }
       .btn-join { background: var(--white); color: var(--navy); border: 2px solid var(--navy); }
+      body > div { position: relative; z-index: 1; }
+      .snow { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+      .snow span { position: absolute; top: -10%; color: #9fcfe0; animation: snow-fall linear infinite; }
+      @keyframes snow-fall {
+        to { transform: translateY(110vh) translateX(var(--drift, 20px)); opacity: 0.35; }
+      }
+      .garland { font-size: 20px; letter-spacing: 8px; margin-top: -8px; }
     </style>
   </head>
   <body>
+    <div class="snow" id="snow"></div>
+    <script>
+      (function () {
+        const el = document.getElementById("snow");
+        for (let i = 0; i < 28; i++) {
+          const flake = document.createElement("span");
+          flake.textContent = "❄";
+          flake.style.left = Math.random() * 100 + "vw";
+          flake.style.fontSize = 10 + Math.random() * 14 + "px";
+          flake.style.animationDuration = 8 + Math.random() * 10 + "s";
+          flake.style.animationDelay = "-" + Math.random() * 10 + "s";
+          flake.style.setProperty("--drift", Math.random() * 80 - 40 + "px");
+          el.appendChild(flake);
+        }
+      })();
+    </script>
     <div>
-      <h1>🎭 Activity<span>.</span></h1>
-      <div class="sub">Pantomime, Zeichnen &amp; Erklären – live im Team.</div>
+      <h1>🎄 Activity<span>.</span></h1>
+      <div class="garland">🔴 🟡 🟢 🔵 🟡</div>
+      <div class="sub">Pantomime, Zeichnen &amp; Erklären – live im Team. ❄️</div>
     </div>
     <div class="buttons">
       <button class="btn-board" onclick="location.href='board.html'">📺 Board starten</button>

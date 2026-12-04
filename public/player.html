@@ -124,9 +124,32 @@
         border: 3px solid var(--navy-soft);
       }
       .swatch.eraser.active { border-color: var(--coral); }
+      #main { position: relative; z-index: 1; }
+      .snow { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+      .snow span { position: absolute; top: -10%; color: #9fcfe0; animation: snow-fall linear infinite; }
+      @keyframes snow-fall {
+        to { transform: translateY(110vh) translateX(var(--drift, 20px)); opacity: 0.35; }
+      }
+      .garland { font-size: 20px; letter-spacing: 7px; text-align: center; }
     </style>
   </head>
   <body>
+    <div class="snow" id="snow"></div>
+    <script>
+      (function () {
+        const el = document.getElementById("snow");
+        for (let i = 0; i < 20; i++) {
+          const flake = document.createElement("span");
+          flake.textContent = "❄";
+          flake.style.left = Math.random() * 100 + "vw";
+          flake.style.fontSize = 10 + Math.random() * 12 + "px";
+          flake.style.animationDuration = 8 + Math.random() * 10 + "s";
+          flake.style.animationDelay = "-" + Math.random() * 10 + "s";
+          flake.style.setProperty("--drift", Math.random() * 80 - 40 + "px");
+          el.appendChild(flake);
+        }
+      })();
+    </script>
     <div id="connBanner" style="position:fixed;top:10px;left:50%;transform:translateX(-50%);background:var(--coral);color:#fff;border-radius:10px;padding:6px 14px;font-size:12px;font-weight:700;display:none;z-index:10;text-align:center"></div>
     <div id="main" style="flex:1;display:flex;flex-direction:column;gap:1.25rem"></div>
 
@@ -142,7 +165,8 @@
 
       function renderJoinForm() {
         document.getElementById("main").innerHTML = `
-          <h1>🎭 Activity<span>.</span></h1>
+          <h1>🎄 Activity<span>.</span></h1>
+          <div class="garland">🔴 🟡 🟢 🔵 🟡</div>
           <div class="center" style="gap:14px">
             <input id="codeInput" placeholder="Raum-Code" maxlength="4" value="${roomCode}" style="text-transform:uppercase;text-align:center;letter-spacing:0.1em;font-weight:800" />
             <input id="nameInput" placeholder="Dein Name" maxlength="24" value="${playerName}" />
@@ -401,7 +425,8 @@
 
         if (!team) {
           main.innerHTML = `
-            <h1>🎭 Activity<span>.</span></h1>
+            <h1>🎄 Activity<span>.</span></h1>
+            <div class="garland">🔴 🟡 🟢 🔵 🟡</div>
             <div style="text-align:center;color:var(--navy-soft)">Wähle dein Team</div>
             ${
               state.teams.length
@@ -415,7 +440,8 @@
         if (state.phase === "lobby") {
           const otherTeams = state.teams.filter((t) => t.id !== team.id);
           main.innerHTML = `
-            <h1>🎭 Activity<span>.</span></h1>
+            <h1>🎄 Activity<span>.</span></h1>
+            <div class="garland">🔴 🟡 🟢 🔵 🟡</div>
             <div style="text-align:center;color:var(--navy-soft)">Du bist in <strong>${team.name}</strong><br/>Warte auf Spielstart...</div>
             ${scoreList()}
             ${
